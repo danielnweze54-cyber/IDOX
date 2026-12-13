@@ -18,6 +18,7 @@ func Render(path string) string {
 	router.HandleFunc("builder/{addr}", renderBuilderProfile)
 	router.HandleFunc("audits", renderAuditLog)
 	router.HandleFunc("agent/pending", renderAgentPending)
+	registerJSONRoutes(router)
 	return router.Render(path)
 }
 
