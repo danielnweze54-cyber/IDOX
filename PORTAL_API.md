@@ -70,3 +70,21 @@ await window.adena.DoContract({
 ### D. Admin Portal: `SetGuardrailPolicy`
 - **Caller:** `adminAddr` only (`send: ""`)
 - **args:** `[agentAddr, maxSingleUgnot, dailyLimitUgnot, cooldownBlocks, requireBadgeBool, pausedBool]`
+
+---
+
+## 4. DeFi-Lite Pooled Credit & Yield Endpoints
+
+### Read-Only Route (`abci_query` -> `vm/qrender`)
+- **Route:** `json/defi` (human Markdown view: `:defi`)
+- **Schema:** `{"pools":[{"id":1,"title":"...","category":"DAO_BOUNTY","borrower":"g1...","targetUgnot":5000000,"fundedUgnot":3000000,"yieldBps":800,"repaidUgnot":0,"repaid":false}]}`
+
+### Write Transactions (`window.adena.DoContract` / `/vm.m_call`)
+- **`CreateDeFiPool`** (`send: ""`): `args: [title, category, targetUgnot, yieldBps]`
+  - Example: `["DAO Audit Sprint Credit", "DAO_BOUNTY", "5000000", "800"]` (`yieldBps`: 0–5000, e.g. `800` = 8%)
+- **`FundDeFiPool`** (`send: "<amount>ugnot"`): `args: [poolID, amountUgnot]`
+  - Must attach `send` matching `amountUgnot` (e.g. `send: "1000000ugnot"`, `args: ["1", "1000000"]`)
+- **`RepayDeFiPool`** (`send: "<due>ugnot"`): `args: [poolID, amountUgnot]`
+  - `due = fundedUgnot + (fundedUgnot * yieldBps) / 10000`
+- **`ClaimDeFiYield`** (`send: ""`): `args: [poolID]`
+  - Callable once `repaid === true`; sends exact pro-rata principal + yield to the LP wallet.
