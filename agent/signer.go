@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type TxResult struct {
@@ -43,7 +44,7 @@ func (g *GnokeyBroadcaster) AuditAndRelease(
 		"-func", "AIAuditAndRelease",
 		"-args", strconv.FormatUint(vaultID, 10),
 		"-args", strconv.Itoa(milestoneID),
-		"-args", auditNote,
+		"-args", SanitizeAuditNote(auditNote, 160),
 		"-gas-fee", g.GasFee,
 		"-gas-wanted", g.GasWanted,
 		"-broadcast",
@@ -53,7 +54,9 @@ func (g *GnokeyBroadcaster) AuditAndRelease(
 		g.KeyName,
 	}
 
-	cmd := exec.CommandContext(ctx, "gnokey", args...)
+	cmdCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(cmdCtx, "gnokey", args...)
 	cmd.Stdin = strings.NewReader(g.Password + "\n")
 
 	var out bytes.Buffer
