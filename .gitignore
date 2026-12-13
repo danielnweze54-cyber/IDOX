@@ -3,3 +3,9 @@ agent/idox-agent
 *.log
 .env
 .DS_Store
+
+# Next.js frontend
+web/node_modules/
+web/.next/
+web/.env*
+web/.vercel/
