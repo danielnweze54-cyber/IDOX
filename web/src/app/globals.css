@@ -1748,3 +1748,116 @@ h1, h2 {
     padding: 14px;
   }
 }
+
+/* IDOX Rooms workspace */
+.room-posts {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.room-posts > .panel {
+  padding: 20px;
+  background: var(--surface-light);
+  border: 1px solid #2a3d48;
+  border-radius: 12px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.room-posts > .panel:hover {
+  border-color: #3b6653;
+  transform: translateY(-2px);
+}
+
+.room-posts > .panel > p {
+  margin: 17px 0;
+  color: #d5e2dd;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.room-posts > .panel > small {
+  display: inline-block;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: #82958e;
+  font-size: 10px;
+}
+
+.room-posts .panel-heading strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+}
+
+.room-posts .panel-heading p {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.room-posts .live-label {
+  padding: 6px 9px;
+  border: 1px solid rgba(85, 230, 165, .2);
+  border-radius: 20px;
+  background: rgba(85, 230, 165, .08);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.stats-grid:has(.stat-card:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.panel:has(.room-posts) {
+  display: grid;
+  gap: 20px;
+}
+
+@media (max-width: 650px) {
+  .stats-grid:has(.stat-card:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .room-posts > .panel {
+    padding: 15px;
+  }
+}
+
+
+/* Rooms refresh controls */
+.room-activity-heading {
+  align-items: center;
+}
+
+.room-refresh-button {
+  padding: 9px 13px;
+  border: 1px solid #315341;
+  border-radius: 7px;
+  background: #153d30;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.room-refresh-button:hover:not(:disabled) {
+  background: #20513d;
+}
+
+.room-refresh-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.room-error {
+  color: var(--warning);
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+@media (max-width: 500px) {
+  .room-activity-heading {
+    align-items: flex-start;
+  }
+}

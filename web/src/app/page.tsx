@@ -7,9 +7,12 @@ import CredentialsView from "@/components/CredentialsView";
 import GuardrailsView from "@/components/GuardrailsView";
 import DeFiPoolsView from "@/components/DeFiPoolsView";
 import AuditLogView from "@/components/AuditLogView";
+import RoomsView from "@/components/RoomsView";
+
 
 const sections = [
   { name: "Overview", icon: "⌂" },
+  { name: "Rooms", icon: "◉" },
   { name: "Vaults", icon: "▣" },
   { name: "Milestones", icon: "◷" },
   { name: "Credentials", icon: "◇" },
@@ -230,6 +233,8 @@ export default function Home() {
                 </section>
               </div>
             </>
+          ) : activeSection === "Rooms" ? (
+            <RoomsView />
           ) : activeSection === "Vaults" ? (
             <VaultsView />
           ) : activeSection === "Milestones" ? (
